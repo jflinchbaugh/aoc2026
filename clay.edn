@@ -1,0 +1,7 @@
+{:base-source-path "notebooks"
+ :source-path ["day_1.clj"]
+ :base-target-path "docs"
+ :format [:html]
+ :show true
+ ;; :live-reload true
+ :browse true}
