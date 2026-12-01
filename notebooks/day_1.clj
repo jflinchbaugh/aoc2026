@@ -2,7 +2,7 @@
   (:require [scicloj.kindly.v4.kind :as kind]
             [scicloj.tableplot.v1.plotly :as plotly]
             [tablecloth.api :as tc]
-            [aoc2026.core :as util]))
+            [aoc2026.core :as c]))
 
 ;; # day 1
 
@@ -13,7 +13,7 @@
 
 ;; part 1
 (->> "day-1.txt"
-     util/read-resource
+     c/read-resource
      parse-groups
      frequencies
      (sort-by second)
@@ -24,7 +24,7 @@
 
 ;; part 2
 (->> "day-1.txt"
-     util/read-resource
+     c/read-resource
      parse-groups
      frequencies
      (sort-by second)
