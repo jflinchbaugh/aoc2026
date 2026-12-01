@@ -14,6 +14,7 @@
   [text]
   (mapv parse-long (util/read-lines text)))
 
+
 ;; part 1
 (->> sample-input
      parse-groups

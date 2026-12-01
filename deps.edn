@@ -22,7 +22,8 @@
           :main-opts ["-m" "nrepl.cmdline"
                       "--middleware"
                       "[cider.nrepl/cider-middleware]"]}
-  :clay/watch {:main-opts ["-m" "scicloj.clay.v2.main"]}
+  :clay/watch {:main-opts ["-m" "scicloj.clay.v2.main"
+                           "-m" "{:format [:html]}"]}
   :build {:deps {io.github.clojure/tools.build
                  {:mvn/version "0.10.14"}}
           :ns-default build}
