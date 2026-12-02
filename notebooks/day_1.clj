@@ -1,20 +1,13 @@
 (ns day-1
-  (:require [scicloj.kindly.v4.kind :as kind]
-            [scicloj.tableplot.v1.plotly :as plotly]
-            [tablecloth.api :as tc]
-            [aoc2026.core :as c]))
+  (:require [aoc2026.core :as c]))
 
 ;; # day 1
-
-(defn parse-groups
-  "Parse blank-line-delimited groups of integers."
-  [text]
-  (mapv parse-long (util/read-lines text)))
 
 ;; part 1
 (->> "day-1.txt"
      c/read-resource
-     parse-groups
+     c/read-lines
+     (mapv parse-long)
      frequencies
      (sort-by second)
      reverse
@@ -25,7 +18,8 @@
 ;; part 2
 (->> "day-1.txt"
      c/read-resource
-     parse-groups
+     c/read-lines
+     (mapv parse-long)
      frequencies
      (sort-by second)
      (take 3)
