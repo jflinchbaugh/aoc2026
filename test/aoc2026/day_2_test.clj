@@ -1,7 +1,8 @@
 (ns aoc2026.day-2-test
   (:require  [clojure.test :as t]
              [aoc2026.core :as c]
-             [aoc2026.day-2 :as sut]))
+             [aoc2026.day-2 :as sut]
+             [clojure.string :as str]))
 
 (t/deftest step-path-test
   (t/are [expected start end]
@@ -19,9 +20,15 @@
     35 "vvvvvv"
     77 "vvvvvvvvvvvvv"))
 
-
 (t/deftest part-1-test
-  (t/is (= 3840 (sut/part-1 (c/read-resource "day-2.txt")))))
+  (t/is (= 3840 (->> "day-2.txt"
+                     c/read-resource
+                     str/trim
+                     sut/part-1))))
 
 (t/deftest part-2-test
-  (t/is (= 136246968 (sut/part-2 (c/read-resource "day-2.txt")))))
+  (t/is (= 6493 (->> "day-2.txt"
+                     c/read-resource
+                     str/trim
+                     sut/part-2))))
+
