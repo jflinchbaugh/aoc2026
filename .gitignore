@@ -10,5 +10,6 @@
 *.jar
 *.swp
 *~
+.#*
 /docs/
 /target/
