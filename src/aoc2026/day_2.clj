@@ -48,13 +48,11 @@
 
   (->> "day-2.txt"
        c/read-resource
-       str/trim
        part-1)
   ;; => 3840
 
   (->> "day-2.txt"
        c/read-resource
-       str/trim
        part-2)
   ;; => 6493
 

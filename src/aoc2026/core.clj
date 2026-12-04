@@ -16,7 +16,7 @@
   "Read a classpath resource as a string, throwing if missing."
   [path]
   (if-let [res (io/resource path)]
-    (slurp res)
+    (str/trim (slurp res))
     (throw (ex-info (str "Missing resource: " path) {:path path}))))
 
 (defn read-lines
@@ -25,6 +25,29 @@
   (if (str/blank? text)
     []
     (str/split-lines (str/trim-newline text))))
+
+(defn str->lines
+  "parse a string into trimmed lines"
+  [str-data]
+  (->> str-data
+       str/trim
+       str/split-lines))
+
+(defn grid [chars]
+  "produce a list of coordinates the size of a grid of lines"
+  (for [y (range (count chars))
+        x (range (count (first chars)))]
+    [x y]))
+
+(defn parse-grid
+  "parse a multi-line grid of characters into a list
+  of the characters and coordinates"
+  [input]
+  (let [chars (->> input
+                   str->lines
+                   (mapv vec))]
+    (for [coord (grid chars)]
+      (cons (get-in chars (reverse coord)) coord))))
 
 (defn split-blocks
   "Split text into blocks separated by blank lines."

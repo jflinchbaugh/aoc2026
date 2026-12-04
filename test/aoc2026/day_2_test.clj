@@ -23,12 +23,10 @@
 (t/deftest part-1-test
   (t/is (= 3840 (->> "day-2.txt"
                      c/read-resource
-                     str/trim
                      sut/part-1))))
 
 (t/deftest part-2-test
   (t/is (= 6493 (->> "day-2.txt"
                      c/read-resource
-                     str/trim
                      sut/part-2))))
 
