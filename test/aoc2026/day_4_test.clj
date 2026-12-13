@@ -4,37 +4,30 @@
              [aoc2026.day-4 :as sut]
              [clojure.string :as str]))
 
-(t/deftest colors-match-test
-  (t/are [pattern barcode] (sut/colors-match pattern barcode)
-    [:a] [:a]
-    [:a] [:a :a]
-    [:a] [:?]
-    [:a] [:a :a :?]
-    [:a :a] [:a :a :?]
-    )
+(t/deftest step-mod-test
+  (t/is (= [#{:a :b :c}] (sut/step-mod [:a :b :c] 1)))
+  (t/is (= [#{:a :c} #{:b}] (sut/step-mod [:a :b :c] 2)))
+  (t/is (= [#{:a} #{:b} #{:c}] (sut/step-mod [:a :b :c] 3))))
 
-  (t/are [a b] (not (sut/colors-match a b))
-    [:a] [:a :b]
-    [:b] [:a :b]
-    [:b :a] [:a :b]
-    ))
+(t/deftest cycles?-test
+  (t/is (not (sut/cycles? [:a :b :c] 1)))
+  (t/is (not (sut/cycles? [:a :b :c] 2)))
+  (t/is (sut/cycles? [:a :b :c] 3))
 
-(t/deftest min-pattern-test
-  (t/are [expected barcode] (= expected (sut/min-pattern barcode))
-    [:r :g :b] "rgbrgbrgbr"
-    [:v :r] "?rv"
-    [:o :v :y :v :o] "o??v???y"
-    [:b :v :b :g] "??bg?v??"
-    [:b] "??b?????"
-    [:r] "???"))
+  (t/is (sut/cycles? [:a :a :a] 1)))
+
+(t/deftest cost-test
+  (t/is (= 2 (sut/cost [:a :b :? :b])))
+  (t/is (= 1 (sut/cost [:a])))
+  (t/is (= 1 (sut/cost [:?])))
+  (t/is (= 1 (sut/cost [:a :?]))))
 
 (t/deftest part-1-test
   (t/is (= 8157 (->> "day-4.txt"
                   c/read-resource
                   sut/part-1))))
 
-#_(t/deftest part-2-test
-  (t/is (= 8157 (->> "day-4.txt"
+(t/deftest part-2-test
+  (t/is (= 1675 (->> "day-4.txt"
                      c/read-resource
                      sut/part-2))))
-
